@@ -40,7 +40,6 @@ $scoop_main_package_list = @(
   "ripgrep",
   "rust-analyzer",
   "rustup",
-  "sudo",
   "tokei",
   "tree-sitter",
   "unzip",
@@ -90,7 +89,7 @@ $winget_app_list = @{
   "PowerToys"                 = "Microsoft.PowerToys"
   "QuickLook"                 = "QL-Win.QuickLook"
   "VLC"                       = "XPDM1ZW6815MQM"
-  "Visual Studio Build Tools" = "Microsoft.VisualStudio.2022.BuildTools" # rustに必要
+  "Visual Studio Build Tools" = "Microsoft.VisualStudio.2022.BuildTools" # required for rust
   "Visual Studio Code"        = "Microsoft.VisualStudioCode"
   "WezTerm"                   = "wez.wezterm"
   "Windows Terminal"          = "Microsoft.WindowsTerminal"
