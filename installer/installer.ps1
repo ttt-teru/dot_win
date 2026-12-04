@@ -74,7 +74,7 @@ foreach ($package in $scoop_extras_package_list) {
 }
 scoop install Hack-NF-Mono
 
-.\symbolic.ps1
+. $PSScriptRoot\symbolic.ps1
 
 # setup Winget
 $winget_app_list = @{

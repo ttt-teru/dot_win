@@ -17,7 +17,7 @@
 > :warning: 前提: dotfilesのサブモジュールとしてdot_winにアクセスしている
 
 ```pwsh
-. env:USERPROFILE\dotfiles\dot_win\installer\installer.ps1
+. $env:USERPROFILE\dotfiles\dot_win\installer\installer.ps1
 ```
 
 #### 5. 手動でインストールが必要なアプリ
