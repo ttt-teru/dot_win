@@ -11,6 +11,6 @@ sudo New-Item -ItemType SymbolicLink -Path $env:USERPROFILE\.config\wezterm -Tar
 
 sudo Copy-Item -Force -Path $env:USERPROFILE\dotfiles\dot_win\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState/settings.json -Destination $env:USERPROFILE\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\
 
-$shortcut=(New-Object -ComObject WScript.Shell).CreateShortcut("[Environment]::GetFolderPath('Startup')\ime-ahk-v2.ahk")
-$shortcut.TargetPath="$env:USERPROFILE\dotfiles\dot_win\AutoHotkey\ime-ahk-v2.ahk.ahk"
+$shortcut=(New-Object -ComObject WScript.Shell).CreateShortcut(([Environment]::GetFolderPath('Startup'))+"\ime-ahk-v2.lnk")
+$shortcut.TargetPath="$env:USERPROFILE\dotfiles\dot_win\AutoHotkey\ime-ahk-v2.ahk"
 $shortcut.Save()
