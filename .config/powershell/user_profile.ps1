@@ -27,9 +27,9 @@ Set-Alias open "Start-Process"
 # Functions
 function .. { Set-Location .. }
 function dot { Set-Location ~/dotfiles }
-if (Test-Path -PathType Container -Path "$env:USERPROFILE\workspace") {
+if ( Test-Path -PathType Container -Path "$env:USERPROFILE\workspace" ) {
     function wp { Set-Location $env:USERPROFILE\workspace }
-} else if ( Test-Path -PathType Container -Path "D:\workspace" ) {
+} elseif ( Test-Path -PathType Container -Path "D:\workspace" ) {
     function wp { Set-Location D:\workspace }
 }
 
