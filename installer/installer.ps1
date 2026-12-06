@@ -74,7 +74,22 @@ foreach ($package in $scoop_extras_package_list) {
 }
 scoop install Hack-NF-Mono
 
-. $PSScriptRoot\symbolic.ps1
+. $PSScriptRoot\file_placement.ps1
+
+# Installing tree-sitter-cli for Neovim
+if (!(has_command cargo)) {
+  print_error("Error: `"cargo`" is not found.")
+} else {
+    try {
+        cargo install tree-sitter-cli
+
+        if ($LASTEXITCODE -ne 0) {
+            throw "cargo install failed with exit code $LASTEXITCODE"
+        }
+    } catch {
+        print_error("Failed: Installing `"tree-sitter-cli`".")
+    }
+}
 
 # setup Winget
 $winget_app_list = @{

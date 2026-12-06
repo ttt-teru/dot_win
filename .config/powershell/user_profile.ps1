@@ -22,11 +22,18 @@ $env:POSH_GIT_ENABLED = $True
 # Alias
 Set-Alias n "nvim"
 Set-Alias lg "lazygit"
+Set-Alias open "Start-Process"
 
 # Functions
 function .. { Set-Location .. }
 function dot { Set-Location ~/dotfiles }
-function wp { Set-Location D:\workspace }
+if (Test-Path -PathType Container -Path "$env:USERPROFILE\workspace") {
+    function wp { Set-Location $env:USERPROFILE\workspace }
+} else if ( Test-Path -PathType Container -Path "D:\workspace" ) {
+    function wp { Set-Location D:\workspace }
+}
+
+
 function which ($command) {
     Get-command -Name $command -ShowCommandInfo | Format-List -Property Definition
 }
